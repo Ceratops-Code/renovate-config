@@ -1,0 +1,16 @@
+{
+  "name": "ceratops-code-renovate-config-checks",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "npm@11.20.0",
+  "engines": {
+    "node": "^26.13.1",
+    "npm": "^11.20.0"
+  },
+  "scripts": {
+    "check": "renovate-config-validator --strict ../org-inherited-config.json"
+  },
+  "devDependencies": {
+    "renovate": "45.6.3"
+  }
+}
