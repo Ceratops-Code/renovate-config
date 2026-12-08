@@ -11,6 +11,6 @@
     "check": "renovate-config-validator --strict ../org-inherited-config.json"
   },
   "devDependencies": {
-    "renovate": "45.6.3"
+    "renovate": "45.15.6"
   }
 }
