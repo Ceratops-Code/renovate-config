@@ -1,4 +1,4 @@
-version: 5
+version: 6
 kind: ceratops-sdlc
 
 repository:
@@ -21,15 +21,13 @@ repository:
         renovate-policy:
           requires:
             tools: [node, npm]
-          check-results:
-            result-owner: operation
-            product-inputs:
+          result-reusal:
+            tracked-files:
               - org-inherited-config.json
-            check-inputs:
-              - .ceratops/sdlc/sdlc.yml
-              - scripts/package.json
-            dependencies:
-              - scripts/package-lock.json
-            tools: [node, npm]
+            tracked-setup-files:
+              - ".ceratops/sdlc/sdlc.yml"
+              - "scripts/package.json"
+              - required: "scripts/package-lock.json"
+            tracked-tools: [node, npm]
           steps:
             - run: [npm, --prefix, scripts, run, check]
