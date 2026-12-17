@@ -25,7 +25,7 @@ installation is involved.
 
 ## Publishing the preset
 
-Stage the approved configuration changes on `release/local`, then merge its PR
+Stage the approved configuration changes on `integ`, then merge its PR
 into `main` after the configuration check and branch rules pass. Consumers read the inherited preset from GitHub;
 the next consumer run is outside this repository's source-check result.
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
