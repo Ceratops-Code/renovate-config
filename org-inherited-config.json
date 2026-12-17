@@ -1,6 +1,6 @@
 {
   "baseBranchPatterns": [
-    "release/local"
+    "integ"
   ],
   "requireConfig": "ignored",
   "onboarding": false,
