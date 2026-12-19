@@ -168,13 +168,13 @@
       "enabled": true
     },
     {
-      "description": "The weekly review updates the archive and every recorded checksum in one pull request.",
+      "description": "AuTopsy maintains these archive versions and completes their matching checksum changes before merging.",
       "matchRepositories": [
         "Ceratops-Code/AuTopsy"
       ],
       "matchFileNames": [
         "src/video/BuildSpeechEngine.cmake",
-        "scripts/build/windows/build_video_installer.py"
+        "scripts/build/build_video_installer.py"
       ],
       "matchManagers": [
         "custom.regex"
@@ -184,7 +184,6 @@
         "shinchiro/mpv-winbuild-cmake"
       ],
       "enabled": true,
-      "dependencyDashboardApproval": true,
       "dependencyDashboardCategory": "Downloads requiring matching checksums"
     }
   ],
@@ -212,7 +211,7 @@
     {
       "customType": "regex",
       "managerFilePatterns": [
-        "scripts/build/windows/build_video_installer.py"
+        "scripts/build/build_video_installer.py"
       ],
       "matchStrings": [
         "https://github\\.com/shinchiro/mpv-winbuild-cmake/releases/download/(?<currentValue>\\d{8})/mpv-dev-x86_64-\\d{8}-git-[0-9a-f]+\\.7z"
