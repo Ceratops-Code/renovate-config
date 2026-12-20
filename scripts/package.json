@@ -12,5 +12,11 @@
   },
   "devDependencies": {
     "renovate": "45.44.4"
+  },
+  "allowScripts": {
+    "core-js-pure@3.51.0": true,
+    "dtrace-provider@0.8.8": true,
+    "protobufjs@7.6.6": true,
+    "re2@1.27.2": true
   }
 }
