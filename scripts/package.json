@@ -18,5 +18,10 @@
     "dtrace-provider@0.8.8": true,
     "protobufjs@7.6.6": true,
     "re2@1.27.2": true
+  },
+  "overrides": {
+    "cacache@20.0.4": {
+      "glob": "14.0.9"
+    }
   }
 }
