@@ -28,4 +28,27 @@ jobs:
       - name: Install repository tools
         run: npm ci --prefix scripts
       - name: Check inherited configuration
-        run: npm --prefix scripts run check
+        shell: bash
+        run: |
+          npm --prefix scripts run check 2>&1 | tee -a "$RUNNER_TEMP/repository-validation.log"
+      - name: Set up uv
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+      - name: Check Python source
+        shell: bash
+        run: |
+          uv run --project scripts --locked python -m ruff check . --config scripts/pyproject.toml 2>&1 | tee -a "$RUNNER_TEMP/repository-validation.log"
+      - name: Check Python types
+        shell: bash
+        run: |
+          uv run --project scripts --locked python -m mypy --config-file scripts/pyproject.toml 2>&1 | tee -a "$RUNNER_TEMP/repository-validation.log"
+      - name: Check GitHub workflows
+        shell: bash
+        run: |
+          uv run --project scripts --locked python scripts/run-actionlint.py 2>&1 | tee -a "$RUNNER_TEMP/repository-validation.log"
+      - name: Upload validation evidence
+        if: failure()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          if-no-files-found: ignore
+          name: repository-validation-evidence
+          path: ${{ runner.temp }}/repository-validation.log
