@@ -1,6 +1,5 @@
 version: 6
 kind: ceratops-sdlc
-
 repository:
   tools:
     node:
@@ -9,25 +8,153 @@ repository:
       executable: npm
     python:
       executable: python
+    uv:
+      executable: uv
   actions:
     bootstrap:
       requires:
-        tools: [node, npm, python]
+        tools:
+          - node
+          - npm
+          - uv
       steps:
-        # Resolve npm.cmd on Windows and npm on other platforms.
-        - run: [python, -c, "import shutil, subprocess, sys; tool = shutil.which(sys.argv[1]); sys.exit(subprocess.call([tool, *sys.argv[2:]]) if tool else f'{sys.argv[1]} is not on PATH')", npm, ci, --prefix, scripts]
+        - run: [uv, sync, --project, scripts, --locked]
+        - run:
+            - uv
+            - run
+            - --project
+            - scripts
+            - --locked
+            - python
+            - -c
+            - import shutil, subprocess, sys; tool = shutil.which(sys.argv[1]); sys.exit(subprocess.call([tool,
+              *sys.argv[2:]]) if tool else f'{sys.argv[1]} is not on PATH')
+            - npm
+            - ci
+            - --prefix
+            - scripts
     pre-build-checks:
       check-groups:
+        source-ruff:
+          requires:
+            tools:
+              - uv
+          validation-tools:
+            - ruff
+          steps:
+            - run:
+                - uv
+                - run
+                - --project
+                - scripts
+                - --locked
+                - python
+                - -m
+                - ruff
+                - check
+                - .
+                - --config
+                - scripts/pyproject.toml
+          result-reusal:
+            tracked-files:
+              - '**/*.py'
+              - '**/*.pyi'
+              - '**/*.ipynb'
+              - '**/pyproject.toml'
+              - '**/ruff.toml'
+              - '**/.ruff.toml'
+              - '**/.gitignore'
+            tracked-setup-files:
+              - .ceratops/sdlc/sdlc.yml
+              - .gitattributes
+              - required: scripts/pyproject.toml
+              - required: scripts/uv.lock
+            tracked-tools:
+              - uv
+        source-mypy:
+          requires:
+            tools:
+              - uv
+          validation-tools:
+            - mypy
+          steps:
+            - run:
+                - uv
+                - run
+                - --project
+                - scripts
+                - --locked
+                - python
+                - -m
+                - mypy
+                - --config-file
+                - scripts/pyproject.toml
+          result-reusal:
+            tracked-files:
+              - '**/*.py'
+              - '**/*.pyi'
+              - '**/pyproject.toml'
+              - '**/mypy.ini'
+              - '**/.mypy.ini'
+              - '**/setup.cfg'
+            tracked-setup-files:
+              - .ceratops/sdlc/sdlc.yml
+              - .gitattributes
+              - required: scripts/pyproject.toml
+              - required: scripts/uv.lock
+            tracked-tools:
+              - uv
+        source-actionlint:
+          requires:
+            tools:
+              - uv
+          validation-tools:
+            - actionlint
+          steps:
+            - run:
+                - uv
+                - run
+                - --project
+                - scripts
+                - --locked
+                - python
+                - scripts/run-actionlint.py
+          result-reusal:
+            tracked-files:
+              - .github/**
+              - scripts/run-actionlint.py
+            tracked-setup-files:
+              - .ceratops/sdlc/sdlc.yml
+              - .gitattributes
+              - required: scripts/pyproject.toml
+              - required: scripts/uv.lock
+            tracked-tools:
+              - uv
         renovate-policy:
           requires:
-            tools: [node, npm]
+            tools:
+              - node
+              - npm
+          validation-tools:
+            - renovate-policy
           result-reusal:
             tracked-files:
               - org-inherited-config.json
             tracked-setup-files:
-              - ".ceratops/sdlc/sdlc.yml"
-              - "scripts/package.json"
-              - required: "scripts/package-lock.json"
-            tracked-tools: [node, npm]
+              - .ceratops/sdlc/sdlc.yml
+              - scripts/package.json
+              - required: scripts/package-lock.json
+            tracked-tools:
+              - node
+              - npm
           steps:
-            - run: [npm, --prefix, scripts, run, check]
+            - run:
+                - npm
+                - --prefix
+                - scripts
+                - run
+                - check
+        tests:
+          requires:
+            tools: []
+          no-op: No repository test command has been detected or declared.
