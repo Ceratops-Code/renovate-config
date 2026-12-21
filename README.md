@@ -7,7 +7,8 @@ SDK and tool versions and the repository-specific exceptions declared in that fi
 The preset stays at the repository root for inherited-configuration consumers.
 The only repository tool is the pinned Renovate configuration checker under
 `scripts/`. Local checks and CI call the same npm script. This configuration
-repository has no application build, test suite or Ceratops SDLC declaration.
+repository has no application build or test suite. Its configuration check is
+recorded in [`.ceratops/sdlc/sdlc.yml`](.ceratops/sdlc/sdlc.yml).
 
 ## Contributor setup
 
