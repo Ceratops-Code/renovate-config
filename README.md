@@ -13,7 +13,7 @@ application build or test suite.
 
 ## Contributor setup
 
-Use Node.js 26, npm 11 and uv, then run from the repository root:
+Use Node.js 26, npm 12 and uv, then run from the repository root:
 
 ```sh
 npm ci --prefix scripts
