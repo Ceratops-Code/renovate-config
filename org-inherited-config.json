@@ -4,6 +4,7 @@
   ],
   "requireConfig": "ignored",
   "onboarding": false,
+  "schedule": ["at any time"],
   "argocd": {"managerFilePatterns": ["/\\.ya?ml$/"]},
   "azure-pipelines": {"enabled": true},
   "cdnurl": {"managerFilePatterns": ["/\\.html?$/"]},
